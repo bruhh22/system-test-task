@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-slate-50 text-slate-900 antialiased;
+    }
+
+    /* Enforce NFR-2: 44x44px minimum touch targets globally */
+    button,
+    input,
+    select,
+    a {
+        @apply min-h-[44px] min-w-[44px];
+    }
+}
+
+@layer components {
+
+    /* Custom scrollbar for better visibility in field conditions */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+        @apply bg-slate-300 rounded-full;
+    }
+}
